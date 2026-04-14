@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, Mountain } from 'lucide-react'
 
 const navLinks = [
   { path: '/', label: '首页' },
@@ -11,70 +10,37 @@ const navLinks = [
 ]
 
 function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 80)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-          <Link to="/" className="flex items-center gap-2">
-            <Mountain className="w-8 h-8 text-primary-600" />
-            <span className="font-bold text-xl text-gray-800">太平寨</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`text-sm font-medium transition-colors ${
-                  location.pathname === link.path
-                    ? 'text-primary-600'
-                    : 'text-gray-600 hover:text-primary-600'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              to="/admin/login"
-              className="text-sm text-gray-400 hover:text-primary-600"
-            >
-              管理
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X /> : <Menu />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden pb-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`block py-2 text-sm ${
-                  location.pathname === link.path
-                    ? 'text-primary-600'
-                    : 'text-gray-600'
-                }`}
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        )}
+    <nav className={`nav ${scrolled ? 'scrolled' : ''}`} id="navbar">
+      <div className="nav-brand">
+        <svg className="nav-brand-icon" viewBox="0 0 32 32">
+          <path d="M16 2L4 8l12 6 12-6L16 2zM4 14l12 6 12-6M4 20l12 6 12-6" stroke="currentColor" strokeWidth="2" fill="none"/>
+        </svg>
+        太平寨
       </div>
+      <ul className="nav-links">
+        {navLinks.map((link) => (
+          <li key={link.path}>
+            <Link
+              to={link.path}
+              className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   )
 }

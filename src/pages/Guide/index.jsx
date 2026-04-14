@@ -1,4 +1,4 @@
-import { MapPin, Car, Hotel, Phone } from 'lucide-react'
+import { MapPin, Car, Hotel, Phone, Compass, Sun } from 'lucide-react'
 
 const guideData = {
   transportation: {
@@ -21,7 +21,7 @@ const guideData = {
   },
   tips: {
     title: '游览贴士',
-    icon: MapPin,
+    icon: Compass,
     content: [
       '穿着舒适的徒步鞋',
       '带上防晒用品和驱蚊水',
@@ -38,30 +38,47 @@ const routeData = [
 
 function Guide() {
   return (
-    <div className="w-full">
+    <div className="w-full bg-rice-paper min-h-screen">
       {/* Header */}
-      <section className="bg-blue-600 text-white py-16 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <MapPin className="w-12 h-12 mx-auto mb-4 opacity-80" />
-          <h1 className="text-4xl font-bold mb-4">游览攻略</h1>
-          <p className="text-blue-100 text-lg">
-            为您的太平寨之旅提供完整指南
-          </p>
+      <section className="bg-gradient-to-b from-jade-800 to-jade-900 text-white py-20 px-4 relative overflow-hidden">
+        <div className="absolute inset-x-8 top-4 bottom-4 border border-parchment-400/20 rounded-lg" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-0.5 bg-gradient-to-r from-transparent via-vermilion-500 to-transparent" />
+
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <MapPin className="w-14 h-14 mx-auto mb-6 text-parchment-300 opacity-70" />
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="w-16 h-px bg-gradient-to-r from-transparent to-parchment-400/50" />
+            <span className="text-parchment-300 text-sm tracking-[0.3em]">游览攻略</span>
+            <div className="w-16 h-px bg-gradient-to-l from-transparent to-parchment-400/50" />
+          </div>
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4 tracking-widest">游览指南</h1>
+          <p className="text-parchment-200 text-lg tracking-wide">为您的太平寨之旅提供完整指南</p>
         </div>
       </section>
 
       {/* Routes */}
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="section-title">推荐路线</h2>
-          <div className="space-y-4">
+          <div className="classical-divider">
+            <span>推荐路线</span>
+          </div>
+
+          <div className="space-y-6 mt-10">
             {routeData.map((route, index) => (
-              <div key={index} className="card p-6">
-                <h3 className="font-bold text-lg text-gray-800 mb-3">{route.name}</h3>
-                <div className="flex flex-wrap gap-2">
+              <div key={index} className="classical-card p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-lg bg-vermilion-100 flex items-center justify-center">
+                    <span className="text-vermilion-600 font-bold">{index + 1}</span>
+                  </div>
+                  <h3 className="font-serif text-lg text-ink-800 tracking-wider">{route.name}</h3>
+                </div>
+                <div className="flex flex-wrap gap-3 ml-11">
                   {route.spots.map((spot, i) => (
-                    <span key={i} className="inline-flex items-center gap-1 px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-sm">
-                      <MapPin className="w-3 h-3" />
+                    <span
+                      key={i}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-parchment-50 text-ink-600 rounded-lg text-sm border border-parchment-200"
+                    >
+                      <MapPin className="w-3 h-3 text-vermilion-500" />
                       {spot}
                     </span>
                   ))}
@@ -73,20 +90,23 @@ function Guide() {
       </section>
 
       {/* Info Cards */}
-      <section className="py-16 px-4 bg-gray-50">
+      <section className="py-16 px-4 bg-ink-800/50">
         <div className="max-w-4xl mx-auto">
-          <h2 className="section-title">实用信息</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="classical-divider">
+            <span>实用信息</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
             {Object.values(guideData).map((item, index) => (
-              <div key={index} className="card p-6">
-                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
-                  <item.icon className="w-6 h-6 text-blue-600" />
+              <div key={index} className="classical-card p-6">
+                <div className="w-14 h-14 bg-vermilion-50 rounded-xl flex items-center justify-center mb-5 border border-vermilion-100">
+                  <item.icon className="w-7 h-7 text-vermilion-600" />
                 </div>
-                <h3 className="font-bold text-lg text-gray-800 mb-3">{item.title}</h3>
-                <ul className="space-y-2">
+                <h3 className="font-serif text-lg text-ink-800 mb-4 tracking-wider">{item.title}</h3>
+                <ul className="space-y-3">
                   {item.content.map((text, i) => (
-                    <li key={i} className="text-gray-600 text-sm flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-1.5 flex-shrink-0" />
+                    <li key={i} className="text-ink-500 text-sm flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 bg-vermilion-400 rounded-full mt-1.5 flex-shrink-0" />
                       {text}
                     </li>
                   ))}
@@ -100,15 +120,16 @@ function Guide() {
       {/* Contact */}
       <section className="py-16 px-4">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="section-title">联系方式</h2>
-          <div className="bg-blue-50 rounded-xl p-8">
-            <Phone className="w-10 h-10 text-blue-600 mx-auto mb-4" />
-            <p className="text-gray-600">
-              如有疑问，请联系太平寨游客服务中心
-            </p>
-            <p className="text-2xl font-bold text-blue-600 mt-4">
-              400-XXX-XXXX
-            </p>
+          <div className="classical-divider">
+            <span>联系方式</span>
+          </div>
+
+          <div className="classical-card p-10 mt-10">
+            <div className="w-16 h-16 bg-vermilion-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-vermilion-100">
+              <Phone className="w-8 h-8 text-vermilion-600" />
+            </div>
+            <p className="text-ink-500 mb-4 tracking-wide">如有疑问，请联系太平寨游客服务中心</p>
+            <p className="text-3xl font-serif text-vermilion-600 mt-4 tracking-widest">400-XXX-XXXX</p>
           </div>
         </div>
       </section>
